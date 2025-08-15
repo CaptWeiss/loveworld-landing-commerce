@@ -1,20 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  /* Base */
+  --background: #f5f7fa; /* from palette */
   --foreground: #171717;
+
+  /* Brand palette from Figma */
+  --primary: #010282;
+  --primary-900: #01017d;
+  --navy-900: #00003d;
+  --accent: #ce9b01; /* gold */
+  --muted: #666666;
+  --surface: #ffffff;
+  --border: #e9ebf0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-900: var(--primary-900);
+  --color-navy-900: var(--navy-900);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #0a0d14;
     --foreground: #ededed;
   }
 }
@@ -23,4 +41,21 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Utilities aligned to Figma typography */
+@utility display-hero {
+  @apply text-[56px] leading-[1.1] font-medium;
+}
+
+@utility section-title {
+  @apply text-[36px] leading-tight font-medium;
+}
+
+@utility nav-link {
+  @apply text-base font-normal text-gray-700 hover:text-gray-900;
+}
+
+@utility subheading {
+  @apply text-[20px] leading-relaxed text-gray-700;
 }
