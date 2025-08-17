@@ -1,10 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { RegistryExplore } from "@/components/sections/RegistryExplore";
 import { StrategicPlatforms } from "@/components/sections/StrategicPlatforms";
-import { MissionQuote } from "@/components/sections/MissionQuote";
-import { Publications } from "@/components/sections/Publications";
 import { Spotlight } from "@/components/sections/Spotlight";
 import { MediaCenter } from "@/components/sections/MediaCenter";
 import { BusinessRegistry } from "@/components/sections/BusinessRegistry";
@@ -20,9 +17,10 @@ export default function Page() {
       <BusinessRegistry />
       <StrategicPlatforms />
 
-      <RegistryExplore />
+      {/* <RegistryExplore />
       <MissionQuote />
-      <Publications />
+      <Publications /> */}
+
       <MediaCenter />
       <Footer />
     </main>
