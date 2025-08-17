@@ -1,0 +1,109 @@
+{
+  "hero": {
+    "title": "Loveworld Department \nof Commerce",
+    "subtitle": "We are at the forefront of driving economic growth in the Loveworld Nation, building an economic ecosystem that is as boundless as it is strategic.",
+    "cta": "Learn more"
+  },
+  "registry": {
+    "heading": "Loveworld Department of Commerce",
+    "items": [
+      {
+        "title": "Business Directory & Registration",
+        "cta": "Learn More"
+      },
+      {
+        "title": "SBO Collaboration & Business Support",
+        "cta": "Learn More"
+      },
+      {
+        "title": "Business Matching & Procurement Hub",
+        "cta": "Learn More"
+      },
+      {
+        "title": "Business\nIntelligence",
+        "cta": "Learn More"
+      }
+    ]
+  },
+  "platforms": {
+    "heading": "Strategic Platforms",
+    "subheading": "Discover more opportunities",
+    "items": [
+      "Tech Startup \nGrowth Initiative (TSGI)",
+      "Loveworld Trade & Investment Forum (LTIF)",
+      "Export Readiness \nProgram (ERP)",
+      "Business Expansion & Growth Initiative (BEGIN)"
+    ]
+  },
+  "mission": {
+    "heading": "Our Mission",
+    "vision": "Our Vision",
+    "statement": "To establish dominion and global influence through strategic commerce, driving unprecedented prosperity and economic empowerment across the nations—advancing the mission and impact of the Loveworld Nation.",
+    "person": "Stephanie Oforka",
+    "role": "Head of Commerce, Loveworld Inc"
+  },
+  "digest": {
+    "heading": "Business Digest",
+    "subheading": "Strategic Insights for the Faith-Based Entrepreneur",
+    "bullets": [
+      "5 Regulatory Trends SBOs Must Know Before Q4",
+      "Zonal Procurement Pipeline: What’s Coming & Where to Bid",
+      "Prophetic Markets: Interpreting the Times for Economic Positioning",
+      "Funding Kingdom Ventures: What’s Available & How to Apply",
+      "Spiritual Growth aligned with commercial success",
+      "Raising funds in sub-saharan Africa"
+    ],
+    "ctas": [
+      "Download Full Digest",
+      "Subscribe to Monthly Digest"
+    ]
+  },
+  "publications": {
+    "heading": "Recent Publications",
+    "items": [
+      {
+        "badge": "WHITE PAPER",
+        "title": "Loveworld Trade & Investment Forum Set  to Launch in Accra",
+        "meta": "12th February, 2024 · 5 mins Read"
+      },
+      {
+        "badge": "Policy Brief",
+        "title": "Market Protocols for Sovereign Church Trade Ecosystems",
+        "meta": "12th February, 2024 · 5 mins Read"
+      },
+      {
+        "badge": "Research Insight",
+        "title": "SBOs in Loveworld: Growth Patterns & Globalization Potential",
+        "meta": "12th February, 2024 · 5 mins Read"
+      }
+    ]
+  },
+  "spotlight": {
+    "heading": "Spotlight",
+    "items": [
+      {
+        "name": "Zoe Organics",
+        "description": "Zoe Organics, led by Sister Tolu Adesanya, has emerged as a standout SBO in the Faith & Wellness sector, exporting organic skincare products to three countries. As part of the LW Export Readiness Program, Zoe Organics embodies excellence, innovation, and evangelism through enterprise.",
+        "rank": 1
+      },
+      {
+        "name": "Ife Bridals",
+        "description": "Strength of Investor Protection Index",
+        "rank": 2
+      },
+      {
+        "name": "BeautybyAD",
+        "description": "Strength of Investor Protection Index",
+        "rank": 3
+      }
+    ]
+  },
+  "media": {
+    "heading": "Media Center",
+    "tabs": [
+      "News",
+      "Events",
+      "Initiatives"
+    ]
+  }
+}

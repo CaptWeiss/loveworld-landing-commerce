@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+}
+
+@font-face {
+  font-family: "Neue Montreal";
+  src: local("Neue Montreal"), url("/fonts/neue-montreal/NeueMontreal-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neue Montreal";
+  src: local("Neue Montreal"),
+    url("/fonts/neue-montreal/NeueMontreal-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neue Montreal";
+  src: local("Neue Montreal"), url("/fonts/neue-montreal/NeueMontreal-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neue Montreal";
+  src: local("Neue Montreal"), url("/fonts/neue-montreal/NeueMontreal-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-weak-50: #f7f7f7;
+  --color-strong-950: #171717;
+  --color-soft-200: #ebebeb;
+  --color-soft-400: #a3a3a3;
+  --color-sub-600: #5c5c5c;
+  --color-disabled: #d1d1d1;
+
+  --color-primary: #01017d;
+  --color-primary-light: #010282;
+
+  --color-secondary: #ce9b01;
+
+  --font-neue-montreal: "Neue Montreal", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-neue-montreal);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  a,
+  body {
+    @apply font-neue-montreal;
+  }
+}
+
+/* Hide scrollbars but keep scrolling enabled */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
