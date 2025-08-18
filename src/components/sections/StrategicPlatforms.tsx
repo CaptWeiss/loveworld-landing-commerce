@@ -1,3 +1,4 @@
+"use client";
 import Image, { StaticImageData } from "next/image";
 import { Button } from "../atoms/Button";
 import { SubHeader } from "../atoms/SubHeader";
@@ -51,11 +52,20 @@ export function StrategicPlatforms() {
       <div className="w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {PHOTO_CARDS.map((card) => (
-            <div key={card.heading} className="group border relative border-neutral-200 overflow-hidden aspect-[4/7] isolate">
+            <div
+              key={card.heading}
+              className="group border relative border-neutral-200 overflow-hidden aspect-[4/7] isolate cursor-pointer"
+              onMouseEnter={(e) => (e.currentTarget.dataset.active = "true")}
+              onMouseLeave={(e) => (e.currentTarget.dataset.active = "false")}
+              onTouchStart={(e) => {
+                const el = e.currentTarget;
+                el.dataset.active = `${el.dataset.active !== "true"}`;
+              }}
+            >
               <ImageFaderOnHover primary={card.image1} secondary={card.image2} alt={card.heading} />
               <div className="p-4 absolute bottom-0 left-0 right-0 min-h-1/5">
-                <h4 className="font-medium absolute max-w-2/3 border-l-[3px] border-secondary pl-1.5 text-xl top-full -translate-y-[150%] group-hover:-top-1/2 group-hover:translate-y-full transition-all ease-in-out duration-1500">{card.heading}</h4>
-                <div className="opacity-0 group-hover:opacity-100 transition-all ease-in-out duration-1000 mt-4">
+                <h4 className="font-medium absolute max-w-2/3 border-l-[3px] border-secondary pl-1.5 text-xl top-full -translate-y-[150%] transition-all ease-in-out duration-1500 group-hover:-top-1/2 group-hover:translate-y-full group-data-[active=true]:-top-1/2 group-data-[active=true]:translate-y-full">{card.heading}</h4>
+                <div className="transition-all ease-in-out duration-1000 mt-4 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100">
                   <p className="text-sm mt-2">{card.description}</p>
                   <div className="mt-4">
                     <Button className="bg-transparent! text-white">Learn More</Button>
@@ -88,14 +98,14 @@ export function ImageFaderOnHover({ primary, secondary, alt = "", className = ""
           fill
           priority={priority}
           loading="eager"
-          className="object-cover transition-opacity duration-1500 group-hover:opacity-0"
+          className="object-cover transition-opacity duration-1500 group-hover:opacity-0 group-data-[active=true]:opacity-0"
         />
         <Image
           src={secondary}
           alt={alt}
           fill
           loading="eager"
-          className="object-cover absolute inset-0 opacity-0 transition-opacity duration-1500 group-hover:opacity-100"
+          className="object-cover absolute inset-0 transition-opacity duration-1500 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100"
         />
       </div>
     </div>

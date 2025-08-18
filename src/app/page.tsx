@@ -6,6 +6,10 @@ import { Spotlight } from "@/components/sections/Spotlight";
 import { MediaCenter } from "@/components/sections/MediaCenter";
 import { BusinessRegistry } from "@/components/sections/BusinessRegistry";
 import { EnterpriseThrough } from "@/components/sections/EnterpriseThrough";
+import { RecentPublications } from "@/components/sections/RecentPublications";
+import { MissionQuote } from "@/components/sections/MissionQuote";
+import { StrategicInsight } from "@/components/sections/StrategicInsight";
+import { CommerceGlobalChart } from "@/components/sections/CommerceGlobalChart";
 
 export default function Page() {
   return (
@@ -16,11 +20,10 @@ export default function Page() {
       <Spotlight />
       <BusinessRegistry />
       <StrategicPlatforms />
-
-      {/* <RegistryExplore />
       <MissionQuote />
-      <Publications /> */}
-
+      <StrategicInsight />
+      <CommerceGlobalChart />
+      <RecentPublications />
       <MediaCenter />
       <Footer />
     </main>

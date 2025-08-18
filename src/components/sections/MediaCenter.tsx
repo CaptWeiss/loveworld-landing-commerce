@@ -1,46 +1,71 @@
 "use client";
 
 import { useRef } from "react";
-import Image, { StaticImageData } from "next/image";
 import { SubHeader } from "../atoms/SubHeader";
 import { RiNewspaperLine, RiCalendarTodoLine, RiLightbulbFlashLine } from "react-icons/ri";
-
-import ET_BG from "@/assets/img/et_bg.png";
-import ET1 from "@/assets/img/et1.png";
-import ET2 from "@/assets/img/et2.png";
-import ET3 from "@/assets/img/et3.png";
+import { PublicationCard } from "../atoms/Card";
 import ScrollerButtonGroup from "../atoms/Button/ScrollerButtonGroup";
+import { PublicationPreview } from "./RecentPublications";
 
-type PhotoCard = {
-  heading: string;
-  image1: string | StaticImageData;
-}
+import MC_1 from "@/assets/img/mc_1.jpg";
+import MC_2 from "@/assets/img/mc_2.jpg";
+import MC_3 from "@/assets/img/mc_3.jpg";
+import MC_4 from "@/assets/img/mc_4.jpg";
 
-type ImageFaderOnHoverProps = {
-  primary: string | StaticImageData;
-  alt?: string;
-  className?: string;
-  priority?: boolean;
-};
-
-const PHOTO_CARDS: PhotoCard[] = [
+const PUBLICATIONS: PublicationPreview[] = [
   {
-    heading: 'Online Marketplace',
-    image1: ET1,
+    id: 1,
+    image: MC_1,
+    title: 'Dept of Commerce partners with the World Economic Forum',
+    category: 'POLICY BRIEF',
+    href: '#',
+    meta: {
+      date: '12th February, 2024',
+      readTime: '5 mins Read',
+      abstract:
+        'The Department unveils its continental expansion strategy through a high-level forum focused on cross-border trade and Christian entrepreneurship.',
+    },
   },
   {
-    heading: 'Business Registry',
-    image1: ET2,
+    id: 2,
+    image: MC_2,
+    title: 'Jamaican Startup get $300k funding from the Dept of Commerce',
+    category: 'POLICY BRIEF',
+    href: '#',
+    meta: {
+      date: '12th February, 2024',
+      readTime: '5 mins Read',
+      abstract:
+        'The Department unveils its continental expansion strategy through a high-level forum focused on cross-border trade and Christian entrepreneurship.',
+    },
   },
   {
-    heading: 'Market Intelligence Hub',
-    image1: ET3,
+    id: 3,
+    image: MC_3,
+    title: 'SnapIT, the Nigerian Startup exits the market',
+    category: 'POLICY BRIEF',
+    href: '#',
+    meta: {
+      date: '12th February, 2024',
+      readTime: '5 mins Read',
+      abstract:
+        'The Department unveils its continental expansion strategy through a high-level forum focused on cross-border trade and Christian entrepreneurship.',
+    },
   },
   {
-    heading: 'Business Boost Campaign',
-    image1: ET_BG,
-  }
-]
+    id: 4,
+    image: MC_4,
+    title: 'Donald Trump and other World Leaders commission the new HQ',
+    category: 'POLICY BRIEF',
+    href: '#',
+    meta: {
+      date: '12th February, 2024',
+      readTime: '5 mins Read',
+      abstract:
+        'The Department unveils its continental expansion strategy through a high-level forum focused on cross-border trade and Christian entrepreneurship.',
+    },
+  },
+];
 
 export function MediaCenter() {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
@@ -57,14 +82,20 @@ export function MediaCenter() {
       <SubHeader heading="Media Center" cta={<ScrollerButtonGroup scrollByOneCard={scrollByOneCard} />} />
       <div ref={scrollerRef} className="max-w-[1200px] w-full mx-auto px-6 overflow-x-auto overflow-y-visible scrollbar-hide">
 
-        <div className="flex gap-5 w-full ">
+        <div className="flex gap-6 w-full">
           <SideMenuBar />
-          {PHOTO_CARDS.map((card) => (
-            <div key={card.heading} className="border relative border-neutral-200 overflow-hidden aspect-[28/37] w-[300px] rounded-[17px] isolate flex-shrink-0">
-              <ImageFaderOnHover primary={card.image1} alt={card.heading} />
-              <div className="p-4 absolute bottom-0 left-0 right-0 min-h-1/5">
-                <h4 className="font-bold absolute max-w-[70.4%] border-l-[3px] border-secondary pl-1.5 text-xl top-full -translate-y-[150%]">{card.heading}</h4>
-              </div>
+          {PUBLICATIONS.map((pub) => (
+            <div key={pub.id} className="w-[260px] flex-shrink-0">
+              <PublicationCard
+                imageClassName="aspect-[1.44/1] @max-[300px]:aspect-square"
+                image={pub.image}
+                linkLabel={pub.category}
+                title={pub.title}
+                abstract={pub.meta.abstract}
+                date={pub.meta.date}
+                readTime={pub.meta.readTime}
+                href={pub.href}
+              />
             </div>
           ))}
         </div>
@@ -90,22 +121,4 @@ function SideMenuBar() {
       </button>
     </nav>
   )
-}
-
-
-export function ImageFaderOnHover({ primary, alt = "", className = "", priority = false }: ImageFaderOnHoverProps) {
-  return (
-    <div className="absolute inset-0 -z-10">
-      <div className={`relative w-full h-full aspect-[4/7] ${className}`}>
-        <Image
-          src={primary}
-          alt={alt}
-          fill
-          priority={priority}
-          loading="eager"
-          className="object-cover transition-opacity duration-1500 group-hover:opacity-0"
-        />
-      </div>
-    </div>
-  );
 }
